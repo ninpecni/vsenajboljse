@@ -1,0 +1,232 @@
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+  radial-gradient(circle at 50% 90%, rgba(255, 120, 0, 0.5), transparent 45%),
+  radial-gradient(circle at 40% 40%, rgba(255, 0, 0, 0.3), transparent 40%),
+  radial-gradient(circle at 70% 30%, rgba(255, 80, 0, 0.25), transparent 40%),
+  linear-gradient(135deg, #140000, #5a0000, #a80000, #ff2400);
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.07), transparent 18%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05), transparent 22%),
+    radial-gradient(circle at 60% 20%, rgba(255,255,255,0.04), transparent 16%);
+  pointer-events: none;
+}
+
+.scene {
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.open-text {
+  font-size: 30px;
+  color: #fff1f1;
+  margin-bottom: 34px;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 16px rgba(120, 0, 0, 0.35);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.open-text.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.envelope-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+}
+
+.envelope {
+  position: relative;
+  width: 360px;
+  height: 240px;
+  filter: drop-shadow(0 24px 40px rgba(50, 0, 0, 0.28));
+  overflow: visible;
+}
+
+/* zadnji del ovojnice */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #e8dbc7, #d8c2a0);
+  border-radius: 18px;
+  z-index: 1;
+}
+
+/* zgornji poklop */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-top: 125px solid #d9c2a0;
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 6;
+  filter: brightness(0.98);
+}
+
+/* list */
+.letter {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%) translateY(60px);
+  width: 280px;
+  height: 180px;
+  background: linear-gradient(180deg, #fffdfa, #f8f3ec);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  z-index: 2;
+  opacity: 0;
+  transition:
+    transform 1s ease 0.25s,
+    opacity 0.35s ease 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(180, 150, 120, 0.18);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.heart {
+  font-size: 42px;
+  color: #b22222;
+  line-height: 1;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.45s, transform 0.6s ease 0.45s;
+}
+
+.letter h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  color: #5f4636;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.55s, transform 0.6s ease 0.55s;
+}
+
+/* sprednji pregibi */
+.front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+.front-left {
+  left: 0;
+  border-top: 120px solid transparent;
+  border-right: 180px solid #e1ceb2;
+  z-index: 4;
+}
+
+.front-right {
+  right: 0;
+  border-top: 120px solid transparent;
+  border-left: 180px solid #cfb48e;
+  z-index: 4;
+}
+
+.front-bottom {
+  left: 0;
+  bottom: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-bottom: 125px solid #eadcc7;
+  z-index: 5;
+}
+
+/* odprto stanje */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateX(-50%) translateY(-90px);
+  opacity: 1;
+  z-index: 7;
+}
+
+.envelope.open .letter h2,
+.envelope.open .heart {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-240px) scale(1.2);
+  }
+}
+
+/* srčki v ozadju */
+.bg-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 16px;
+  color: rgba(255, 220, 220, 0.45);
+  pointer-events: none;
+  animation: floatBg 6s linear forwards;
+  z-index: 0;
+}
+
+@keyframes floatBg {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.1);
+    opacity: 0;
+  }
+}
